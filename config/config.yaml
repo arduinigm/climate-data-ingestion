@@ -1,0 +1,33 @@
+# Parameters for extracting data - single location
+endpoints:
+  weather: "https://archive-api.open-meteo.com/v1/archive"
+  geocoding: "https://geocoding-api.open-meteo.com/v1/search"
+
+request:
+  timeout: 30
+
+geocoding:
+  city: "Londrina"
+
+weather_api:
+  start_date: "2026-01-01"
+  end_date: "2026-02-28"
+  timezone: "America/Sao_Paulo"
+  daily_variables:
+    - temperature_2m_max
+    - temperature_2m_min
+    - temperature_2m_mean
+    - rain_sum
+    - daylight_duration
+    - sunshine_duration
+    - cloud_cover_mean
+    - relative_humidity_2m_mean
+    - et0_fao_evapotranspiration_sum
+    - soil_moisture_0_to_100cm_mean
+    - soil_temperature_0_to_100cm_mean
+
+# Output paths
+paths:
+  raw_data: "data/raw/"
+  processed_data: "data/processed/"
+  output_file: "climate_data.parquet"
